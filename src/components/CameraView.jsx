@@ -1,9 +1,11 @@
 import React, { useRef, useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Camera as CameraIcon, CheckCircle, XCircle, RefreshCw } from 'lucide-react';
 import VisionService from '../services/VisionService';
 import AIManager from '../services/AIManager';
 
 export default function CameraView() {
+    const navigate = useNavigate();
     const videoRef = useRef(null);
     const canvasRef = useRef(null);
     const overlayCanvasRef = useRef(null);
@@ -159,7 +161,7 @@ export default function CameraView() {
                                 <CheckCircle size={64} className="mb-4" style={{ color: 'var(--success-color)' }} />
                                 <h2 style={{ color: 'var(--success-color)' }}>Correct!</h2>
                                 <p className="mt-2 text-secondary">{feedback}</p>
-                                <button className="btn-primary mt-8" onClick={() => window.location.href = '/'}>Go Home</button>
+                                <button className="btn-primary mt-8" onClick={() => navigate('/')}>Go Home</button>
                             </div>
                         )}
 
